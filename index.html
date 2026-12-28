@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stranxicc — Good Morning | Coding Vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-sunrise antialiased selection:bg-amber-200 selection:text-amber-950">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 glass-header border-b border-amber-900/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <span id="navChannelName" class="font-serif font-bold text-base sm:text-lg tracking-tight block leading-tight truncate">stranxicc</span>
+          <span class="text-[11px] opacity-70 block leading-none">Coding Vibe</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#quotes" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors">Suvichar</a>
+        <a href="#card-maker" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors">Card Maker</a>
+        <a href="#rituals" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors">Morning Goals</a>
+        <a href="#breathe" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors">Shanti</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Mood Switcher -->
+        <div class="flex items-center bg-black/5 rounded-full p-1" role="group" aria-label="Morning theme">
+          <button type="button" data-theme="sunrise" class="theme-btn active px-2.5 py-1 rounded-full text-xs font-semibold transition-all" title="Golden Sunrise Theme">Sunrise</button>
+          <button type="button" data-theme="chai" class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all" title="Cozy Chai Theme">Chai</button>
+          <button type="button" data-theme="serene" class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all" title="Morning Mist Theme">Mist</button>
+        </div>
+
+        <!-- Morning Chime Sound Toggle -->
+        <button type="button" id="soundToggleBtn" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors" title="Morning Chime Sound On/Off" aria-label="Toggle Morning Chime Sound">
+          <i data-lucide="volume-x" id="soundIcon" class="w-4 h-4"></i>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14">
+    <!-- Hero Section -->
+    <section class="relative rounded-3xl overflow-hidden shadow-xl border border-amber-900/10">
+      <div class="relative min-h-[420px] sm:min-h-[470px] flex items-end">
+        <img src="./sunrise-hero.jpg" alt="Golden morning sunrise over misty hills" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-amber-950/20"></div>
+
+        <div class="relative z-10 w-full p-6 sm:p-10 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="liveDateText">Monday, 28 December 2026</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-mono font-semibold tracking-wider">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span id="liveClockText">08:00:00 AM</span>
+            </div>
+          </div>
+
+          <div class="max-w-2xl space-y-3">
+            <p class="text-amber-300 font-semibold text-sm sm:text-base tracking-wide uppercase" id="greetingBadge">Nayi Subah, Nayi Umeed</p>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight drop-shadow-sm" id="heroGreetingTitle">
+              Suprabhat, Dost! ☀️
+            </h1>
+            <p class="text-stone-200 text-sm sm:text-base leading-relaxed max-w-xl">
+              Har nayi subah zindagi ka ek naya mauka hoti hai. Ek garam chai ki chuski, ek pyari muskaan aur positive soch ke saath aaj ka din shuru karein.
+            </p>
+          </div>
+
+          <!-- Personalize Bar & Quick Actions -->
+          <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-2xl">
+            <form id="personalizeForm" class="flex-1 flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-1.5 pl-4">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <input type="text" id="visitorNameInput" maxlength="28" placeholder="Apna naam likhein (e.g. Rahul, Priya)..." class="w-full bg-transparent text-white placeholder-stone-300 text-sm focus:outline-none" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-semibold text-xs sm:text-sm transition-colors shrink-0">
+                Set Naam
+              </button>
+            </form>
+            <div class="flex items-center gap-2">
+              <a href="#card-maker" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-semibold text-sm transition-colors shadow-md">
+                <i data-lucide="image" class="w-4 h-4"></i>
+                <span>Card Banayein</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Suvichar & Shayari Deck -->
+    <section id="quotes" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">Aaj Ka Khas Sandesh</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Morning Suvichar &amp; Shayari</h2>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2" id="categoryTabs" role="tablist">
+          <button type="button" data-category="suvichar" class="cat-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Suvichar</button>
+          <button type="button" data-category="shayari" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Shayari</button>
+          <button type="button" data-category="positivity" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Positivity</button>
+          <button type="button" data-category="success" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Success</button>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-900/10 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <span id="quoteCategoryBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 accent-text">
+            <i data-lucide="sun-medium" class="w-3.5 h-3.5"></i>
+            <span>Suvichar #1</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="likeQuoteBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 hover:bg-rose-500/10 text-xs font-semibold transition-colors" aria-label="Like this quote">
+              <i data-lucide="heart" id="likeHeartIcon" class="w-4 h-4"></i>
+              <span id="likeCountText">0</span>
+            </button>
+            <button type="button" id="shuffleQuoteBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 hover:bg-black/10 text-xs font-semibold transition-colors" title="Random Quote">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>Random</span>
+            </button>
+          </div>
+        </div>
+
+        <blockquote class="min-h-[110px] flex flex-col justify-center">
+          <p id="quoteMainText" class="font-serif text-xl sm:text-3xl font-semibold leading-snug sm:leading-relaxed"></p>
+          <footer id="quoteSubText" class="mt-3 text-sm opacity-75 font-medium"></footer>
+        </blockquote>
+
+        <div class="mt-8 pt-6 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" id="prevQuoteBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-black/5 hover:bg-black/10 font-semibold text-sm transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Pichla</span>
+            </button>
+            <button type="button" id="nextQuoteBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-black/5 hover:bg-black/10 font-semibold text-sm transition-colors">
+              <span>Agla</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="useInCardBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 accent-text font-semibold text-sm transition-colors">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>Card Mein Lagayein</span>
+            </button>
+            <button type="button" id="copyQuoteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/5 hover:bg-black/10 font-semibold text-sm transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+            <button type="button" id="shareWhatsAppQuoteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-sm">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>WhatsApp Share</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Morning Greeting Card Maker (Downloadable PNG) -->
+    <section id="card-maker" class="scroll-mt-20 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest accent-text">WhatsApp Status &amp; Group Special</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Apna Good Morning Card Banayein</h2>
+        <p class="text-sm opacity-75 mt-1">Apne naam aur pasand ke message ke saath HD Morning Card download karke WhatsApp par bhejein.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Live Canvas Preview -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-lg border border-amber-900/15 bg-stone-900">
+            <canvas id="morningCardCanvas" width="1080" height="1080" class="w-full h-auto block"></canvas>
+          </div>
+          <p class="text-xs opacity-65 mt-2.5">1080 × 1080 HD Square — WhatsApp Status aur Channel forward ke liye perfect</p>
+        </div>
+
+        <!-- Card Controls -->
+        <div class="lg:col-span-6 surface-card rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-900/10 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-2.5">Card Style Chunein</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="cardStyleButtons">
+              <button type="button" data-card-style="sunrise" class="card-style-btn active px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all">☀️ Sunrise</button>
+              <button type="button" data-card-style="chai" class="card-style-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all">☕ Chai Vibes</button>
+              <button type="button" data-card-style="saffron" class="card-style-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all">🧡 Saffron</button>
+              <button type="button" data-card-style="mist" class="card-style-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all">🌿 Morning Mist</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="cardSenderInput" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Aapka Naam (Card Par Dikhega)</label>
+            <input type="text" id="cardSenderInput" maxlength="30" placeholder="Jaise: Raj / Aapka Dost" class="w-full px-4 py-2.5 rounded-xl bg-black/5 border border-amber-900/10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="cardMessageInput" class="block text-xs font-bold uppercase tracking-wider opacity-75">Morning Message</label>
+              <span id="cardCharCount" class="text-xs opacity-60">0 / 160</span>
+            </div>
+            <textarea id="cardMessageInput" rows="3" maxlength="160" class="w-full px-4 py-2.5 rounded-xl bg-black/5 border border-amber-900/10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="button" id="downloadCardBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition-colors shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>PNG Card Download Karein</span>
+            </button>
+            <button type="button" id="shareCardTextBtn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-sm">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>WhatsApp Text</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Morning Rituals Checklist + Chai Gratitude -->
+    <section id="rituals" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Checklist -->
+      <div class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-900/10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest accent-text">Aaj Ki Achhi Shuruat</span>
+              <h2 class="font-serif text-2xl font-bold mt-0.5">5-Step Morning Checklist</h2>
+            </div>
+            <span id="ritualProgressLabel" class="px-3 py-1 rounded-full bg-amber-500/15 accent-text text-xs font-bold">0 / 5 Done</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-black/5 overflow-hidden my-4">
+            <div id="ritualProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <ul id="ritualList" class="space-y-2.5 mt-4"></ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-amber-900/10 flex items-center justify-between text-xs opacity-75">
+          <span id="ritualStatusMsg">Chhote kadam, bada badlav — ek ek karke tick karein!</span>
+          <button type="button" id="resetRitualsBtn" class="font-semibold underline hover:opacity-100">Reset</button>
+        </div>
+      </div>
+
+      <!-- Right: Kulhad Chai & Gratitude Note -->
+      <div class="lg:col-span-5 surface-card rounded-3xl overflow-hidden shadow-sm border border-amber-900/10 flex flex-col">
+        <div class="relative h-52 overflow-hidden">
+          <img src="./morning-chai.jpg" alt="Steaming terracotta kulhad masala chai in morning sunlight" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Chai &amp; Shukriya</span>
+            <h3 class="font-serif text-xl font-bold">Aaj Ki Ek Achhi Baat</h3>
+          </div>
+        </div>
+
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <p class="text-sm opacity-80 leading-relaxed">
+            Aaj kis cheez ya insaan ke liye aap dil se shukriya (gratitude) mehsoos kar rahe hain? Likh kar save karein:
+          </p>
+
+          <form id="gratitudeForm" class="flex gap-2">
+            <input type="text" id="gratitudeInput" maxlength="90" placeholder="Jaise: Family ki sehat aur nayi subah..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/5 border border-amber-900/10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition-colors shrink-0">Add</button>
+          </form>
+
+          <div id="gratitudeList" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subah Ki Shanti: 4-4-4 Breathing Exercise -->
+    <section id="breathe" class="scroll-mt-20 surface-card rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-900/10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">Subah Ki Shanti</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">1-Minute Deep Breathing Reset</h2>
+          <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+            Din ki bhaag-daud shuru karne se pehle bas 3 gehri saansein lein. 4 second andar, 4 second rokein, 4 second bahar — mann shaant aur dimaag fresh ho jayega.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" id="breatheToggleBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition-colors shadow-sm">
+              <i data-lucide="play" id="breatheBtnIcon" class="w-4 h-4"></i>
+              <span id="breatheBtnLabel">Shuru Karein</span>
+            </button>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-black/5" id="breatheCyclesText">Cycles completed: 0</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col items-center justify-center py-4">
+          <div class="relative w-48 h-48 flex items-center justify-center">
+            <div id="breatheOuterRing" class="absolute inset-0 rounded-full bg-amber-400/20 transition-transform duration-[4000ms] ease-in-out scale-75"></div>
+            <div id="breatheInnerCircle" class="relative w-32 h-32 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg flex flex-col items-center justify-center text-center p-3 transition-transform duration-[4000ms] ease-in-out scale-90">
+              <span id="breathePhaseText" class="font-serif font-bold text-base leading-tight">Ready?</span>
+              <span id="breatheTimerText" class="text-2xl font-mono font-bold mt-0.5">4s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs opacity-70">
+    <p>Pyar aur positivity ke saath banaya gaya — <span id="footerChannelName" class="font-semibold">stranxicc</span> • Aapka din shubh aur mangalmay ho ☀️</p>
+  </footer>
+
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-stone-900 text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Copied!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+:root {
+  --bg-page: #fdf8f0;
+  --bg-surface: #ffffff;
+  --bg-header: rgba(253, 248, 240, 0.85);
+  --text-main: #2c1e16;
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+}
+
+body.theme-sunrise {
+  --bg-page: #fff8eb;
+  --bg-surface: #ffffff;
+  --bg-header: rgba(255, 248, 235, 0.9);
+  --text-main: #2c1e16;
+  --accent: #d97706;
+}
+
+body.theme-chai {
+  --bg-page: #eedbc5;
+  --bg-surface: #fff6ea;
+  --bg-header: rgba(238, 219, 197, 0.92);
+  --text-main: #3b1f10;
+  --accent: #9a3412;
+}
+
+body.theme-serene {
+  --bg-page: #dff2e8;
+  --bg-surface: #f7fdf9;
+  --bg-header: rgba(223, 242, 232, 0.92);
+  --text-main: #123126;
+  --accent: #047857;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.glass-header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  transition: background-color 0.35s ease, transform 0.2s ease;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* Theme buttons */
+.theme-btn {
+  color: var(--text-main);
+  opacity: 0.72;
+}
+
+.theme-btn.active {
+  background-color: var(--bg-surface);
+  color: var(--accent);
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Category Tabs */
+.cat-tab {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text-main);
+}
+
+.cat-tab:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+.cat-tab.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+/* Card Style Selector */
+.card-style-btn {
+  border-color: rgba(120, 53, 15, 0.14);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.card-style-btn.active {
+  border-color: var(--accent);
+  background-color: rgba(217, 119, 6, 0.12);
+  color: var(--accent);
+}
+
+/* Ritual item check styling */
+.ritual-item {
+  transition: all 0.2s ease;
+}
+
+.ritual-item.done {
+  background-color: rgba(16, 185, 129, 0.09);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.ritual-item.done .ritual-text {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Toast visible state */
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
